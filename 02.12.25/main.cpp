@@ -40,8 +40,8 @@ public:
 		cout << "Animal popularity: " << popularity << "mil." << endl;
 		cout << "Animal age: " << age << endl;
 	}
-	//virtual void Eat() = 0;
-	//virtual void Move() = 0;
+	virtual void Eat() = 0;
+	virtual void Move() = 0;
 };
 
 class Herbivores : public Animal
@@ -56,7 +56,7 @@ public:
 		herdType = hT;
 		dietType = dT;
 	}
-	void Input()
+	virtual void Input()
 	{
 		Animal::Input();
 		cout << "Is this animal is herd type(herd/not herd)?: ";
@@ -64,22 +64,15 @@ public:
 		cout << "What diet type for animal?: ";
 		cin >> dietType;
 	}
-	void Print()
+	virtual void Print()
 	{
 		Animal::Print();
 		cout << "This animal is " << herdType << " type" << endl;
 		cout << "Diet type for " << name << " is " << dietType << endl;
 	}
 
-	/*void Eat()
-	{
-		Animal::Eat();
-	}
-
-	void Move()
-	{
-		Animal::Move();
-	}*/
+	virtual void Eat() = 0;
+	virtual void Move() = 0;
 };
 
 
@@ -111,15 +104,14 @@ public:
 		cout << "Mainland: " << mainland << endl;
 	}
 
-	/*void Eat()
+	void Eat()
 	{
-		Animal::Eat();
+		cout << "Elephant eats plants" << endl;
 	}
-
 	void Move()
 	{
-		Animal::Move();
-	}*/
+		cout << "Elephant slowly moves" << endl;
+	}
 };
 
 class Rabbit : public Herbivores
@@ -150,15 +142,14 @@ public:
 		cout << "Mainland: " << mainland << endl;
 	}
 
-	/*void Eat()
+	void Eat()
 	{
-		Animal::Eat();
+		cout << "Rabit eats hay" << endl;
 	}
-
 	void Move()
 	{
-		Animal::Move();
-	}*/
+		cout << "Rabit quickly moves" << endl;
+	}
 };
 
 class Giraffe : public Herbivores
@@ -189,28 +180,27 @@ public:
 		cout << "Mainland: " << mainland << endl;
 	}
 
-	/*void Eat()
+	void Eat()
 	{
-		Animal::Eat();
+		cout << "Giraffe eats leaves" << endl;
 	}
-
 	void Move()
 	{
-		Animal::Move();
-	}*/
+		cout << "Giraffe have normal move speed" << endl;
+	}
 };
 
 
 	//==============================================================================================================================
 
-class 補rnivores : public Animal
+class 小arnivores : public Animal
 {
 protected:
 	string herdType;
 	string dietType;
 public:
-	補rnivores() {}
-	補rnivores(string n, double w, double l, double p, int a, string hT, string dT)
+	小arnivores() {}
+	小arnivores(string n, double w, double l, double p, int a, string hT, string dT)
 	{
 		herdType = hT;
 		dietType = dT;
@@ -230,25 +220,154 @@ public:
 		cout << "Diet type for " << name << " is " << dietType << endl;
 	}
 
-	/*void Eat()
+	virtual void Eat() = 0;
+	virtual void Move() = 0;
+	virtual void Fly() = 0;
+};
+
+class Wolf : public 小arnivores
+{
+protected:
+	int numberOfWolvesInPack;
+	string mainland;
+public:
+	Wolf() {}
+	Wolf(string n, double w, double l, double p, int a, string hT, string dT, int nFWIP, string mL)
 	{
-		Animal::Eat();
+		numberOfWolvesInPack = nFWIP;
+		mainland = mL;
+	}
+	void Input()
+	{
+		小arnivores::Input();
+		cout << "Enter number of wolves in pack: ";
+		cin >> numberOfWolvesInPack;
+		cout << "Enter mainland: ";
+		cin >> mainland;
+	}
+	void Print()
+	{
+		cout << "====================Wolf==================" << endl;
+		小arnivores::Print();
+		cout << "Wolves in pack: " << numberOfWolvesInPack << endl;
+		cout << "Mainland: " << mainland << endl;
 	}
 
+	void Eat()
+	{
+		cout << "Wolf eats sheep" << endl;
+	}
 	void Move()
 	{
-		Animal::Move();
-	}*/
+		cout << "Wolf starting run" << endl;
+	}
+	void Fly()
+	{
+		cout << "Wolf cant fly" << endl;
+	}
 };
+
+class Eagle : public 小arnivores
+{
+protected:
+	double wingLenght;
+	string mainland;
+public:
+	Eagle() {}
+	Eagle(string n, double w, double l, double p, int a, string hT, string dT, double wL, string mL)
+	{
+		wingLenght = wL;
+		mainland = mL;
+	}
+	void Input()
+	{
+		小arnivores::Input();
+		cout << "Enter wing langht: ";
+		cin >> wingLenght;
+		cout << "Enter mainland: ";
+		cin >> mainland;
+	}
+	void Print()
+	{
+		cout << "===================Eagle==================" << endl;
+		小arnivores::Print();
+		cout << "Wing langht: " << wingLenght << endl;
+		cout << "Mainland: " << mainland << endl;
+	}
+
+	void Eat()
+	{
+		cout << "Eagle eats mouse and rats" << endl;
+	}
+	void Move()
+	{
+		cout << "Eagle fly fast" << endl;
+	}
+	void Fly()
+	{
+		cout << "Eagle can fly" << endl;
+	}
+};
+
+class Shark : public 小arnivores
+{
+protected:
+	int amountOfTeeth;
+	string mainland;
+public:
+	Shark() {}
+	Shark(string n, double w, double l, double p, int a, string hT, string dT, int aOT, string mL)
+	{
+		amountOfTeeth = aOT;
+		mainland = mL;
+	}
+	void Input()
+	{
+		小arnivores::Input();
+		cout << "Enter amount of teeth: ";
+		cin >> amountOfTeeth;
+		cout << "Enter mainland: ";
+		cin >> mainland;
+	}
+	void Print()
+	{
+		cout << "===================Shark==================" << endl;
+		小arnivores::Print();
+		cout << "Amount of teeth: " << amountOfTeeth << endl;
+		cout << "Mainland: " << mainland << endl;
+	}
+
+	void Eat()
+	{
+		cout << "Shark eat fish" << endl;
+	}
+	void Move()
+	{
+		cout << "Shark swim fast" << endl;
+	}
+	void Fly()
+	{
+		cout << "Bro,how shark can fly?" << endl;
+	}
+};
+
+//==============================================================================================================================
+
+
 
 int main()
 {
 	Herbivores* herbivores = nullptr;
+	小arnivores* carnivores = nullptr;
 
 	int choice = 0;
 	cout << "1. Enter elephant inf" << endl;
-	cout << "2. Enter rabbit inf" << endl;
+	cout << "2. Enter rabit inf" << endl;
 	cout << "3. Enter giraffe inf" << endl;
+	cout << "4. Enter wolf inf" << endl;
+	cout << "5. Enter eagle inf" << endl;
+	cout << "6. Enter shark inf" << endl;
+	cout << "Your choice: ";
 	cin >> choice;
 
 	switch (choice)
@@ -256,22 +375,50 @@ int main()
 	case 1:
 		herbivores = new Elephant;
 		herbivores->Input();
+		herbivores->Print();
+		herbivores->Eat();
+		herbivores->Move();
 		break;
 	case 2:
 		herbivores = new Rabbit;
 		herbivores->Input();
+		herbivores->Print();
+		herbivores->Eat();
+		herbivores->Move();
 		break;
 	case 3:
 		herbivores = new Giraffe;
 		herbivores->Input();
+		herbivores->Print();
+		herbivores->Eat();
+		herbivores->Move();
+		break;
+	case 4:
+		carnivores = new Wolf;
+		carnivores->Input();
+		carnivores->Print();
+		carnivores->Eat();
+		carnivores->Move();
+		break;
+	case 5:
+		carnivores = new Eagle;
+		carnivores->Input();
+		carnivores->Print();
+		carnivores->Eat();
+		carnivores->Fly();
+		break;
+	case 6:
+		carnivores = new Shark;
+		carnivores->Input();
+		carnivores->Print();
+		carnivores->Eat();
+		carnivores->Move();
 		break;
 	default:
 		cout << "Nuh huh!" << endl;
 		break;
 	}
 
-	herbivores->Print();
-	/*animal->Eat();
-	animal->Move();*/
 	delete herbivores;
+	delete carnivores;
 }
